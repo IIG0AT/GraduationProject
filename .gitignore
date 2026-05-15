@@ -5,6 +5,7 @@ backend/data/
 backend/uploads/
 backend/outputs/
 model/__pycache__/
-model/weights/
+model/weights/*
+!model/weights/resnet18_chest_xray.pth
 frontend/node_modules/
 frontend/dist/
