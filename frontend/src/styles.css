@@ -1,0 +1,527 @@
+:root {
+  color: #1f2a44;
+  font-family:
+    "Microsoft YaHei",
+    "PingFang SC",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  background: #f4f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f4f7fb;
+}
+
+.login-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  background:
+    linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(20, 184, 166, 0.08)),
+    #eef4fb;
+}
+
+.login-panel {
+  width: min(420px, 100%);
+  padding: 34px;
+  background: #ffffff;
+  border: 1px solid #dfe7f3;
+  border-radius: 8px;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.1);
+}
+
+.login-mark {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  color: #ffffff;
+  background: #2563eb;
+  border-radius: 8px;
+  font-size: 28px;
+}
+
+.login-panel h1 {
+  margin: 18px 0 8px;
+  color: #0f172a;
+  font-size: 24px;
+  letter-spacing: 0;
+}
+
+.login-panel p {
+  margin: 0 0 22px;
+  color: #64748b;
+}
+
+.login-form {
+  display: grid;
+  gap: 2px;
+}
+
+.login-button {
+  width: 100%;
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+.login-hint {
+  margin-top: 16px;
+  padding: 10px 12px;
+  color: #475569;
+  background: #f8fbff;
+  border: 1px solid #dfe7f3;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.console-shell {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.console-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 18px 10px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+  border-right: 1px solid #e1e8f5;
+  box-shadow: 4px 0 18px rgba(30, 64, 175, 0.04);
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 14px;
+  color: #1f2937;
+  font-size: 22px;
+}
+
+.console-menu {
+  flex: 1;
+  border-right: 0;
+  background: transparent;
+}
+
+.console-menu .el-menu-item {
+  height: 48px;
+  margin: 7px 0;
+  color: #334155;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.console-menu .el-menu-item.is-active {
+  color: #2563eb;
+  background: #eaf2ff;
+  box-shadow: inset 3px 0 0 #2563eb;
+}
+
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 14px;
+  color: #64748b;
+  border-top: 1px solid #e1e8f5;
+}
+
+.console-main {
+  min-width: 0;
+  background: #f4f7fb;
+}
+
+.console-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 28px;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #e1e8f5;
+  box-shadow: 0 6px 22px rgba(30, 64, 175, 0.06);
+}
+
+.title-group h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.doctor-zone {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #0f172a;
+}
+
+.doctor-avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: #ffffff;
+  background: #3b82f6;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.doctor-zone strong,
+.doctor-zone span {
+  display: block;
+}
+
+.doctor-zone span {
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 280px minmax(380px, 1fr) 360px;
+  gap: 12px;
+  padding: 14px 20px 12px;
+}
+
+.left-stack,
+.right-stack {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.clinical-card {
+  min-width: 0;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid #dfe7f3;
+  border-radius: 6px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+}
+
+.clinical-card h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.card-header,
+.viewer-title,
+.result-head,
+.history-header,
+.history-tools,
+.report-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.patient-list {
+  margin: 12px 0 0;
+}
+
+.patient-list div {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  min-height: 31px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.patient-list dt {
+  color: #334155;
+  font-weight: 700;
+}
+
+.patient-list dd {
+  margin: 0;
+  color: #1e293b;
+  overflow-wrap: anywhere;
+}
+
+.console-upload .el-upload {
+  width: 100%;
+}
+
+.console-upload .el-upload-dragger {
+  width: 100%;
+  height: 164px;
+  margin-top: 16px;
+  padding: 28px 14px;
+  border: 1px dashed #9dc0ff;
+  border-radius: 6px;
+  background: #fbfdff;
+}
+
+.console-upload .el-icon {
+  color: #3b82f6;
+  font-size: 54px;
+}
+
+.console-upload p {
+  margin: 12px 0 6px;
+  color: #334155;
+  font-weight: 700;
+}
+
+.console-upload span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.primary-action {
+  width: 100%;
+  height: 42px;
+  margin-top: 16px;
+  font-weight: 700;
+}
+
+.viewer-card {
+  padding: 8px;
+}
+
+.viewer-title {
+  height: 36px;
+  padding: 0 6px 8px;
+}
+
+.viewer-tools {
+  display: flex;
+  gap: 16px;
+  color: #475569;
+  font-size: 18px;
+}
+
+.xray-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 508px;
+  overflow: hidden;
+  background: #080c14;
+  border: 1px solid #111827;
+  border-radius: 5px;
+}
+
+.xray-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.heatmap-overlay {
+  position: absolute;
+  right: 18%;
+  bottom: 17%;
+  width: 28%;
+  height: 38%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 56% 46%, rgba(239, 68, 68, 0.84), rgba(234, 179, 8, 0.72) 28%, rgba(34, 197, 94, 0.48) 50%, rgba(37, 99, 235, 0.24) 72%, transparent 78%);
+  filter: blur(8px);
+  mix-blend-mode: screen;
+}
+
+.viewer-meta {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: grid;
+  gap: 3px;
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.result-card {
+  min-height: 198px;
+}
+
+.result-card.danger {
+  background: #fffafa;
+  border-color: #fecaca;
+}
+
+.diagnosis-name {
+  margin: 10px 0 14px;
+  color: #ef4444;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.model-name {
+  margin-top: 14px;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.diagnosis-name.normal {
+  color: #16a34a;
+}
+
+.gradcam-strip strong,
+.gradcam-strip span {
+  display: block;
+}
+
+.gradcam-strip strong {
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.gradcam-strip span {
+  color: #475569;
+  font-size: 13px;
+}
+
+.legend-line {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: #475569;
+  font-size: 12px;
+}
+
+.legend-line div {
+  height: 10px;
+  background: linear-gradient(90deg, #1d4ed8, #22c55e, #facc15, #ef4444);
+}
+
+.report-card {
+  min-height: 342px;
+}
+
+.report-table {
+  margin-top: 12px;
+  border: 1px solid #dfe7f3;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.report-row {
+  display: grid;
+  grid-template-columns: 126px minmax(0, 1fr);
+  min-height: 50px;
+  border-bottom: 1px solid #dfe7f3;
+}
+
+.report-row:last-child {
+  border-bottom: 0;
+}
+
+.report-row span {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  color: #2563eb;
+  background: #f8fbff;
+  font-weight: 700;
+}
+
+.report-row p {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 10px 12px;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.warning-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 9px 12px;
+  color: #d97706;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.report-actions {
+  margin-top: 14px;
+}
+
+.report-actions .el-button {
+  flex: 1;
+  height: 36px;
+}
+
+.history-card {
+  margin: 0 20px 18px;
+}
+
+.history-header {
+  margin-bottom: 12px;
+}
+
+.history-tools {
+  width: 380px;
+}
+
+.history-tools .el-input {
+  flex: 1;
+}
+
+.el-table {
+  --el-table-header-bg-color: #f8fbff;
+  --el-table-header-text-color: #334155;
+  font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+  .dashboard-grid {
+    grid-template-columns: 300px minmax(420px, 1fr);
+  }
+
+  .right-stack {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1.4fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .console-shell,
+  .dashboard-grid,
+  .right-stack {
+    grid-template-columns: 1fr;
+  }
+
+  .console-sidebar {
+    min-height: auto;
+  }
+
+  .console-header,
+  .history-header {
+    height: auto;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .history-tools {
+    width: 100%;
+  }
+}
