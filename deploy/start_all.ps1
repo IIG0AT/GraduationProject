@@ -23,3 +23,5 @@ Write-Host "Services are starting:"
 Write-Host "Backend API: http://127.0.0.1:8000/docs"
 Write-Host "Frontend: http://127.0.0.1:5173"
 Write-Host ""
+Start-Sleep -Seconds 2
+Start-Process "http://127.0.0.1:5173"

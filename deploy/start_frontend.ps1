@@ -9,5 +9,4 @@ if (-not (Test-Path -LiteralPath (Join-Path $FrontendRoot "node_modules"))) {
     npm install
 }
 
-npm run dev
-
+npm run dev -- --strictPort

@@ -2,12 +2,12 @@
 
 ## 1. 模型选择
 
-本系统采用 ResNet18 作为胸部 X 光二分类模型。ResNet18 结构相对轻量，训练速度较快，适合本科毕业设计场景。
+本系统采用 ResNet18 作为胸部 X 光二分类模型。ResNet18 结构相对轻量，训练速度较快，部署成本较低，适合本科毕业设计和本地演示场景。
 
-模型任务：
+模型任务为：
 
 ```text
-胸部 X 光图片 → 正常 / 疑似肺炎
+胸部 X 光图片 -> 正常 / 疑似肺炎
 ```
 
 ## 2. 数据集
@@ -35,9 +35,10 @@ D:\graduation-data\chest-xray
 
 训练前对图片进行统一预处理：
 
-1. 调整尺寸为 `224 × 224`
-2. 转换为张量
-3. 使用 ImageNet 均值和方差归一化
+1. 调整尺寸为 `224 x 224`。
+2. 转换为 PyTorch 张量。
+3. 使用 ImageNet 均值和方差进行归一化。
+4. 训练阶段可使用基础数据增强，提高模型泛化能力。
 
 ## 4. 训练方法
 
@@ -46,7 +47,7 @@ D:\graduation-data\chest-xray
 1. 加载 torchvision 提供的 ResNet18 预训练模型。
 2. 替换最后的全连接层，将输出类别数改为 2。
 3. 使用交叉熵损失函数。
-4. 针对类别数量不均衡，加入类别权重。
+4. 针对类别数量不均衡问题加入类别权重。
 5. 保存验证集准确率最高的模型权重。
 
 训练命令：
@@ -57,7 +58,7 @@ python model\train.py --data-dir D:\graduation-data\chest-xray --epochs 3 --batc
 
 ## 5. 当前训练结果
 
-当前训练环境已启用 GPU：
+当前训练环境：
 
 ```text
 NVIDIA GeForce RTX 5060 Ti
@@ -70,23 +71,32 @@ PyTorch 2.11.0+cu128
 epoch=1 train_loss=0.1047 val_accuracy=0.8141
 epoch=2 train_loss=0.0262 val_accuracy=0.7949
 epoch=3 train_loss=0.0150 val_accuracy=0.8462
-最佳验证准确率：0.8462
+best_val_accuracy=0.8462
 ```
 
 当前模型验证准确率约为 `84.62%`。
+
+模型权重路径：
+
+```text
+D:\graduation-project\medical-image-ai-assistant\model\weights\resnet18_chest_xray.pth
+```
 
 ## 6. 模型输出
 
 模型输出包括：
 
-1. 分类结果：正常 / 疑似肺炎
-2. 置信度
-3. Grad-CAM 热力图
+1. 分类结果：正常 / 疑似肺炎。
+2. 置信度。
+3. Grad-CAM 热力图。
 
 单张图片预测示例：
 
 ```json
-{"label": "疑似肺炎", "confidence": 0.9999}
+{
+  "label": "疑似肺炎",
+  "confidence": 0.9999
+}
 ```
 
 ## 7. 说明

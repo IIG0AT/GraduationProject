@@ -7,6 +7,8 @@ Start-Process powershell -ArgumentList "-NoExit", "-ExecutionPolicy", "Bypass", 
 Start-Sleep -Seconds 3
 Start-Process powershell -ArgumentList "-NoExit", "-ExecutionPolicy", "Bypass", "-File", "`"$FrontendScript`"" -WindowStyle Normal
 
-Write-Host "真实模型演示环境正在启动..." -ForegroundColor Green
-Write-Host "前端页面：http://127.0.0.1:5173" -ForegroundColor Cyan
-Write-Host "后端接口：http://127.0.0.1:8000/docs" -ForegroundColor Cyan
+Write-Host "Real model demo is starting..." -ForegroundColor Green
+Write-Host "Frontend: http://127.0.0.1:5173" -ForegroundColor Cyan
+Write-Host "Backend API: http://127.0.0.1:8000/docs" -ForegroundColor Cyan
+Start-Sleep -Seconds 2
+Start-Process "http://127.0.0.1:5173"

@@ -192,7 +192,7 @@ body {
 
 .dashboard-grid {
   display: grid;
-  grid-template-columns: 280px minmax(380px, 1fr) 360px;
+  grid-template-columns: minmax(350px, 370px) minmax(360px, 1.3fr) minmax(410px, 0.85fr);
   gap: 12px;
   padding: 14px 20px 12px;
 }
@@ -200,8 +200,9 @@ body {
 .left-stack,
 .right-stack {
   display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
   gap: 12px;
-  align-content: start;
+  align-content: stretch;
 }
 
 .clinical-card {
@@ -313,7 +314,7 @@ body {
   position: relative;
   display: grid;
   place-items: center;
-  height: 508px;
+  height: clamp(620px, 36vw, 760px);
   overflow: hidden;
   background: #080c14;
   border: 1px solid #111827;
@@ -322,22 +323,13 @@ body {
 
 .xray-stage img {
   display: block;
-  max-width: 100%;
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
-.heatmap-overlay {
-  position: absolute;
-  right: 18%;
-  bottom: 17%;
-  width: 28%;
-  height: 38%;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 56% 46%, rgba(239, 68, 68, 0.84), rgba(234, 179, 8, 0.72) 28%, rgba(34, 197, 94, 0.48) 50%, rgba(37, 99, 235, 0.24) 72%, transparent 78%);
-  filter: blur(8px);
-  mix-blend-mode: screen;
+.heatmap-image {
+  object-fit: contain;
 }
 
 .viewer-meta {
@@ -407,11 +399,21 @@ body {
   background: linear-gradient(90deg, #1d4ed8, #22c55e, #facc15, #ef4444);
 }
 
+.upload-card,
+.report-card {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+
 .report-card {
   min-height: 342px;
 }
 
 .report-table {
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  flex: 1;
   margin-top: 12px;
   border: 1px solid #dfe7f3;
   border-radius: 4px;
@@ -421,7 +423,7 @@ body {
 .report-row {
   display: grid;
   grid-template-columns: 126px minmax(0, 1fr);
-  min-height: 50px;
+  min-height: 0;
   border-bottom: 1px solid #dfe7f3;
 }
 

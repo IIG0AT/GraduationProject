@@ -82,6 +82,15 @@ const resultLevel = computed(() => {
   return currentResult.value.result;
 });
 const modelDisplayName = computed(() => currentResult.value?.model_name || "等待模型分析");
+const isSuspectedResult = computed(() => Boolean(currentResult.value && currentResult.value.result !== "正常"));
+const gradcamDescription = computed(() => {
+  if (!currentResult.value) {
+    return "上传影像后显示模型决策关注区域。";
+  }
+  return isSuspectedResult.value
+    ? "红色区域表示模型关注度较高的疑似异常关注区域。"
+    : "红色区域表示模型判定为正常时关注度较高的模型决策关注区域。";
+});
 const reportRows = computed(() => {
   if (!currentResult.value) {
     return [
@@ -92,10 +101,17 @@ const reportRows = computed(() => {
     ];
   }
 
-  const isSuspected = currentResult.value.result !== "正常";
   return [
-    ["影像所见", isSuspected ? "双肺纹理及局部密度改变，建议结合热力图关注区域。" : "未见明显异常高密度影。"],
-    ["病灶分布", isSuspected ? "模型关注区域见 Grad-CAM 高亮区域。" : "未见明确异常分布。"],
+    [
+      "影像所见",
+      isSuspectedResult.value ? "双肺纹理及局部密度改变，建议结合热力图关注区域。" : "未见明显异常高密度影。",
+    ],
+    [
+      "病灶分布",
+      isSuspectedResult.value
+        ? "疑似异常关注区域见 Grad-CAM 高亮区域。"
+        : "未见明确异常分布；热力图仅表示模型决策关注区域。",
+    ],
     ["可能性诊断", currentResult.value.result],
     ["建议", "建议医生结合患者临床症状、体征及其他检查结果进行综合判断。"],
   ];
@@ -355,8 +371,17 @@ onMounted(() => {
             </div>
           </div>
           <div class="xray-stage">
-            <img v-if="previewImageUrl" :src="previewImageUrl" alt="胸部 X 光影像" />
-            <div v-if="heatmapPreviewUrl && hasResult" class="heatmap-overlay"></div>
+            <img
+              v-if="previewImageUrl && !(heatmapPreviewUrl && hasResult)"
+              :src="previewImageUrl"
+              alt="胸部 X 光影像"
+            />
+            <img
+              v-if="heatmapPreviewUrl && hasResult"
+              :src="heatmapPreviewUrl"
+              alt="Grad-CAM 热力图"
+              class="heatmap-image"
+            />
             <el-empty v-if="!previewImageUrl" description="请上传胸部 X 光影像" />
             <div v-if="previewImageUrl" class="viewer-meta">
               <span>W: 4096 | L: 2048</span>
@@ -375,7 +400,7 @@ onMounted(() => {
             <div class="diagnosis-name" :class="{ normal: resultLevel === '正常' }">{{ resultLevel }}</div>
             <div class="gradcam-strip">
               <strong>Grad-CAM热力图</strong>
-              <span>红色区域表示模型关注度较高的异常区域</span>
+              <span>{{ gradcamDescription }}</span>
               <div class="legend-line">
                 <span>低</span>
                 <div></div>
